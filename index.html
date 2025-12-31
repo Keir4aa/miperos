@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Latihan Data Nilai Mahasiswa</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#e9efdf;
+  padding:20px;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.box{
+  border:2px dashed #333;
+  padding:20px;
+  margin-bottom:20px;
+  background:#f4f7ec;
+}
+
+label{
+  display:block;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+input{
+  width:250px;
+  padding:5px;
+  margin-top:5px;
+}
+
+button{
+  margin-top:15px;
+  padding:5px 15px;
+}
+
+.output p{
+  margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h2>LATIHAN</h2>
+
+<!-- INPUT -->
+<div class="box">
+  <h3>DATA NILAI MAHASISWA</h3>
+
+  <label>NIM</label>
+  <input type="text" id="nim">
+
+  <label>Nama Mahasiswa</label>
+  <input type="text" id="nama">
+
+  <label>Nilai UTS</label>
+  <input type="number" id="uts">
+
+  <label>Nilai UAS</label>
+  <input type="number" id="uas">
+
+  <label>Nilai Tugas</label>
+  <input type="number" id="tugas">
+
+  <br>
+  <button onclick="proses()">Proses</button>
+  <button onclick="batal()">Batal</button>
+</div>
+
+<!-- OUTPUT -->
+<div class="box output">
+  <h3>DATA NILAI MAHASISWA</h3>
+
+  <p>NIM : <span id="o_nim"></span></p>
+  <p>Nama Mahasiswa : <span id="o_nama"></span></p>
+  <p>Nilai UTS : <span id="o_uts"></span></p>
+  <p>Nilai UAS : <span id="o_uas"></span></p>
+  <p>Nilai Tugas : <span id="o_tugas"></span></p>
+  <p><b>Index : <span id="o_index"></span></b></p>
+</div>
+
+<!-- KETERANGAN -->
+<p>
+UTS 30% | UAS 40% | TUGAS 30% <br>
+85–100 = A | 70–84 = B | 60–69 = C | 40–59 = D | &lt; 40 = E
+</p>
+
+<script>
+function proses(){
+  const nim = document.getElementById("nim").value;
+  const nama = document.getElementById("nama").value;
+  const uts = parseFloat(document.getElementById("uts").value);
+  const uas = parseFloat(document.getElementById("uas").value);
+  const tugas = parseFloat(document.getElementById("tugas").value);
+
+  const akhir = (uts*0.3) + (uas*0.4) + (tugas*0.3);
+
+  let index;
+  if(akhir >= 85) index = "A";
+  else if(akhir >= 70) index = "B";
+  else if(akhir >= 60) index = "C";
+  else if(akhir >= 40) index = "D";
+  else index = "E";
+
+  document.getElementById("o_nim").innerText = nim;
+  document.getElementById("o_nama").innerText = nama;
+  document.getElementById("o_uts").innerText = uts;
+  document.getElementById("o_uas").innerText = uas;
+  document.getElementById("o_tugas").innerText = tugas;
+  document.getElementById("o_index").innerText = index;
+}
+
+function batal(){
+  document.querySelectorAll("input").forEach(i => i.value = "");
+  document.querySelectorAll("span").forEach(s => s.innerText = "");
+}
+</script>
+
+</body>
+</html>
